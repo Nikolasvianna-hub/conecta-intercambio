@@ -5,7 +5,7 @@ import Login from './pages/Login'
 import Explore, { NewReport, NewTopic, TopicDetail } from './pages/Explore'
 import Chats, { AddPerson, ChatRoom, NewGroup, PersonProfile } from './pages/Chats'
 import Unifor, { NewsDetail } from './pages/Unifor'
-import Menu, { Appearance, Buddy, Events, Faq, Language, NotificationSettings, Notifications, Privacy } from './pages/Menu'
+import Menu, { Appearance, Buddy, CampusMap, Events, Faq, Language, NotificationSettings, Notifications, Privacy } from './pages/Menu'
 import AdminHome, { AdminOnly, Moderation, PublishNews, VerifyReports } from './pages/Admin'
 import Profile, { EditProfile } from './pages/Profile'
 
@@ -55,6 +55,7 @@ function Shell() {
         <Route path="/menu/buddy" element={<Buddy />} />
         <Route path="/menu/eventos" element={<Events />} />
         <Route path="/menu/moderacao" element={<Navigate to="/admin/moderacao" replace />} />
+        <Route path="/menu/mapa" element={<CampusMap />} />
         <Route path="/menu/faq" element={<Faq />} />
         {/* Administração do NEI (RF05, RF11, RF23) — restrita ao perfil Gestor NEI */}
         <Route path="/admin" element={<AdminOnly><AdminHome /></AdminOnly>} />
