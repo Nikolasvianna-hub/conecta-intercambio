@@ -40,7 +40,7 @@ export default function Menu() {
         <div className="list">
           <Item icon={<HandHeart />} label={t('menuBuddy')} to="/menu/buddy" />
           <Item icon={<CalendarDays />} label={t('menuEvents')} to="/menu/eventos" />
-          <Item icon={<MapPin />} label={t('menuCampusMap')} to="/explorar" />
+          <Item icon={<MapPin />} label={t('menuCampusMap')} to="/menu/mapa" />
         </div>
         {me?.status === 'staff' && (
           <>
@@ -341,6 +341,35 @@ export function Events() {
             </button>
           </article>
         ))}
+      </main>
+    </>
+  )
+}
+
+// Mapa do campus da Unifor (OpenStreetMap embutido + atalho para o Google Maps)
+const UNIFOR = { lat: -3.7689, lon: -38.4785 }
+export function CampusMap() {
+  const { t } = useApp()
+  const bbox = [UNIFOR.lon - 0.0075, UNIFOR.lat - 0.0055, UNIFOR.lon + 0.0075, UNIFOR.lat + 0.0055].join(',')
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${UNIFOR.lat},${UNIFOR.lon}`
+  const gmaps = 'https://www.google.com/maps/search/?api=1&query=Universidade+de+Fortaleza+Unifor'
+  return (
+    <>
+      <TopBar title={t('menuCampusMap')} />
+      <main className="screen" style={{ paddingTop: 16 }}>
+        <article className="card" style={{ padding: 0, overflow: 'hidden' }}>
+          <iframe title={t('menuCampusMap')} src={src} loading="lazy" style={{ display: 'block', width: '100%', height: 420, border: 0 }} />
+        </article>
+        <article className="card">
+          <div className="row" style={{ gap: 8 }}>
+            <MapPin size={20} />
+            <div className="grow">
+              <b>Universidade de Fortaleza — Unifor</b>
+              <div className="small muted">{t('campusMapAddress')}</div>
+            </div>
+          </div>
+          <a className="btn block" style={{ marginTop: 12 }} href={gmaps} target="_blank" rel="noreferrer">{t('campusMapOpen')}</a>
+        </article>
       </main>
     </>
   )
