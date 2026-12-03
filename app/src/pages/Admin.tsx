@@ -16,7 +16,7 @@ export function AdminOnly({ children }: { children: ReactNode }) {
     <>
       <TopBar title={t('menuAdmin')} />
       <main className="screen">
-        <p className="card"><Lock size={16} /> {t('adminRestricted')}</p>
+        <p className="card" style={{ marginTop: 16 }}><Lock size={16} /> {t('adminRestricted')}</p>
       </main>
     </>
   )
