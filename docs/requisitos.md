@@ -97,6 +97,7 @@ Cada requisito é especificado contendo:
 - **Critério de Aceitação:** O usuário pode ingressar em uma comunidade pública com um clique, visualizar postagens restritas àquela comunidade e publicar dúvidas direcionadas ao grupo temático.
 - **Fonte / Origem:** Proposta Conecta Intercâmbio (ENADE Unifor).
 - **Status de Validação:** **Validado pelo Escopo da P1**.
+- **Ajuste pós-avaliação (Sprint 3):** as comunidades passam a ser os **grupos** da aba Conversas (RF17). O usuário cria um grupo com nome, cor e participantes entre as suas conexões (RN11). O item "Comunidades" do Menu, que só redirecionava para Conversas, foi removido. Ver [`requisitos-x-prototipo.md`](requisitos-x-prototipo.md).
 
 ---
 
@@ -142,6 +143,7 @@ Cada requisito é especificado contendo:
 - **Critério de Aceitação:** Moderador autenticado acessa a fila de denúncias, visualiza o conteúdo original no contexto, escolhe entre "Rejeitar Denúncia" ou "Remover Conteúdo", registrando justificativa obrigatória registrada em log de auditoria.
 - **Fonte / Origem:** Diretrizes de governança da disciplina.
 - **Status de Validação:** **Validado pelo Escopo da P1**.
+- **Ajuste pós-avaliação (Sprint 3):** no protótipo, o painel fica na área **Menu › Administração › Painel do NEI** (`/admin`), visível e acessível só para o perfil Gestor NEI. A mesma área reúne a publicação de comunicados oficiais (RF05/RF23) e a verificação de relatos (RN07).
 
 ---
 

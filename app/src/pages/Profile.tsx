@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Lock, Pencil, Plus, Settings, Trash2 } from 'lucide-react'
 import { useApp, type Me } from '../state/AppContext'
 import { Avatar, statusKey, TopBar } from '../components/ui'
-import { courses, news, type Level } from '../data/mock'
+import { courses, type Level } from '../data/mock'
 import type { StringKey } from '../i18n/strings'
 
 const levels: Level[] = ['basic', 'intermediate', 'advanced', 'native']
@@ -16,7 +16,7 @@ function completeness(me: Me) {
 
 // RF02 + RF21 — perfil no padrão Unifor Mobile + notícias do meu curso
 export default function Profile() {
-  const { t, me, privacy, connections } = useApp()
+  const { t, me, privacy, connections, news } = useApp()
   const nav = useNavigate()
   if (!me) return null
   const courseNews = news.filter((n) => n.courses.includes(me.course))

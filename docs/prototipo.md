@@ -93,7 +93,9 @@ O ponto de partida foi o rascunho da equipe no quadro: um celular com quatro íc
 │ Comunidade                  │
 │ 🤝 Programa Buddy          › │
 │ 📅 Agenda de eventos       › │
-│ ⚖️ Painel de moderação     › │
+│ 📍 Mapa do campus          › │
+│ Administração (só Gestor NEI)│
+│ ⚖️ Painel do NEI           › │
 │ Ajuda: FAQ · Sobre · Sair   │
 └─────────────────────────────┘
  Aparência: [☀️Claro|🌙Noturno|⚙️Auto]  ●●●●●●●● 🌈(personalizada)
@@ -131,6 +133,10 @@ O ponto de partida foi o rascunho da equipe no quadro: um celular com quatro íc
 5. **Menu → Aparência:** trocar para Claro e escolher uma cor personalizada. **Privacidade:** desligar “personalizar notícias pelo curso” → o Perfil mostra o aviso (RN13). Baixar meus dados (JSON).
 6. **Denúncia → Moderação:** denunciar um tópico, abrir o Painel de moderação, escrever a justificativa e remover (log de auditoria).
 7. **Perfil:** notícias do curso e editar perfil (selo de vínculo bloqueado).
+8. **Novo grupo (pós-avaliação):** Conversas → **Novo grupo**, dar um nome, escolher 2 conexões e criar. O grupo aparece na aba Grupos.
+9. **Administração (pós-avaliação):** sair, tocar em **Entrar como Gestor NEI** e abrir Menu → Administração → **Painel do NEI**. Publicar um comunicado (ele aparece no topo da aba Unifor com o selo), moderar uma denúncia e confirmar um relato não verificado. Como estudante, `/#/admin` mostra "Acesso restrito".
+
+> Mapa completo de requisitos × telas: [`requisitos-x-prototipo.md`](requisitos-x-prototipo.md).
 
 > Para reiniciar os dados da demonstração: **Menu → Sobre o projeto → Reiniciar dados**.
 

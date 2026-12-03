@@ -35,7 +35,7 @@ export const people: Person[] = [
 export const findPerson = (id: string) => people.find((p) => p.id === id)
 
 export interface Message { id: string; from: 'me' | string; text: string; time: string; read?: boolean }
-export interface Conversation { id: string; personId?: string; group?: { name: string; color: string; members: number }; request?: boolean; messages: Message[] }
+export interface Conversation { id: string; personId?: string; group?: { name: string; color: string; members: number; memberIds?: string[] }; request?: boolean; messages: Message[] }
 
 export const conversations: Conversation[] = [
   { id: 'c-sofia', personId: 'sofia', messages: [
@@ -47,10 +47,10 @@ export const conversations: Conversation[] = [
     { id: '1', from: 'mariana', text: 'Fui designada como Buddy do grupo de intercambistas de Arquitetura 🙌', time: 'Ontem' },
     { id: '2', from: 'me', text: 'Show! Posso ajudar no tour do campus', time: 'Ontem', read: true },
   ] },
-  { id: 'g-porto', group: { name: 'Intercâmbio Portugal 🇵🇹', color: '#2f9e6e', members: 128 }, messages: [
+  { id: 'g-porto', group: { name: 'Intercâmbio Portugal 🇵🇹', color: '#2f9e6e', members: 128, memberIds: ['lucas', 'pedro'] }, messages: [
     { id: '1', from: 'lucas', text: 'Pessoal, o seguro-saúde do edital 2027.1 sai por ~€35/mês', time: '08:40' },
   ] },
-  { id: 'g-english', group: { name: 'English Conversation Club', color: '#4c6ef5', members: 64 }, messages: [
+  { id: 'g-english', group: { name: 'English Conversation Club', color: '#4c6ef5', members: 64, memberIds: ['amara', 'sofia', 'julien'] }, messages: [
     { id: '1', from: 'amara', text: 'Meeting today at 5pm, Bloco J!', time: '07:30' },
   ] },
   { id: 'c-julien', personId: 'julien', request: true, messages: [
