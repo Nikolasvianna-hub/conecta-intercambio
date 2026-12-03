@@ -77,11 +77,11 @@ export default function Chats() {
             <button className={tab === 'groups' ? 'active' : ''} onClick={() => setTab('groups')}>{t('chatsGroups')}</button>
             <button className={tab === 'requests' ? 'active' : ''} onClick={() => setTab('requests')}>{t('chatsRequests')}{requests ? ` (${requests})` : ''}</button>
           </div>
-          <div className="row" style={{ marginTop: 10, gap: 8 }}>
-            <button className="btn ghost grow" onClick={() => nav('/conversas/adicionar')}>
+          <div className="row" style={{ marginTop: 10, gap: 8, flexWrap: 'wrap', alignItems: 'stretch' }}>
+            <button className="btn ghost" style={{ flex: '1 1 140px', whiteSpace: 'nowrap', paddingInline: 10 }} onClick={() => nav('/conversas/adicionar')}>
               <UserPlus size={18} /> {t('chatsAddPerson')}
             </button>
-            <button className="btn ghost grow" onClick={() => nav('/conversas/novo-grupo')}>
+            <button className="btn ghost" style={{ flex: '1 1 140px', whiteSpace: 'nowrap', paddingInline: 10 }} onClick={() => nav('/conversas/novo-grupo')}>
               <Users size={18} /> {t('chatsNewGroup')}
             </button>
           </div>

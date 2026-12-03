@@ -152,7 +152,7 @@ npm run build    # gera app/dist
 O workflow [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) compila o `app/` e publica a cada push na `main`. Para ativar, o dono do repositório precisa acessar **Settings → Pages → Build and deployment → Source: GitHub Actions**. O link do protótipo para entregar no AVA é o do topo deste documento.
 
 ## 6. Evidências (prints)
-Prints do protótipo publicado, tirados em 24/11/2026 em tela de celular (390 × 844, tema noturno). Os arquivos em tamanho real estão em [`evidencias/prototipo/`](evidencias/prototipo/).
+Prints do protótipo refeitos em 02/12/2026, depois dos ajustes pós-avaliação, em tela de celular (390 × 844 @2x, tema noturno). Os arquivos em tamanho real estão em [`evidencias/prototipo/`](evidencias/prototipo/).
 
 | Tela | Caso de uso | Print |
 | :--- | :---: | :---: |
@@ -163,15 +163,24 @@ Prints do protótipo publicado, tirados em 24/11/2026 em tela de celular (390 ×
 | Explorar: categorias, guia da cidade e tópicos em alta | UC18 | <img src="evidencias/prototipo/04-explorar.png" width="180" alt="Explorar: categorias, guia da cidade e tópicos em alta"> |
 | Tópico de moradia com aviso de isenção (RN08) | UC15, UC18 | <img src="evidencias/prototipo/05-topico-moradia.png" width="180" alt="Tópico de moradia com aviso de isenção (RN08)"> |
 | Novo tópico (até 1.000 caracteres) | UC18 | <img src="evidencias/prototipo/06-novo-topico.png" width="180" alt="Novo tópico (até 1.000 caracteres)"> |
-| Conversas, grupos e pedidos | UC16 | <img src="evidencias/prototipo/07-conversas.png" width="180" alt="Conversas, grupos e pedidos"> |
+| Conversas, grupos, pedidos, "Adicionar pessoa" e "Novo grupo" | UC16 | <img src="evidencias/prototipo/07-conversas.png" width="180" alt="Conversas, grupos e pedidos"> |
 | Conversa aberta com aviso de confidencialidade (RN12) | UC16 | <img src="evidencias/prototipo/08-conversa-aberta.png" width="180" alt="Conversa aberta com aviso de confidencialidade (RN12)"> |
 | Perfil privado de outra pessoa (RN04) | UC17 | <img src="evidencias/prototipo/09-perfil-privado.png" width="180" alt="Perfil privado de outra pessoa (RN04)"> |
-| Menu: preferências, comunidade e ajuda | UC19, UC20 | <img src="evidencias/prototipo/10-menu.png" width="180" alt="Menu: preferências, comunidade e ajuda"> |
+| Menu do estudante: preferências, comunidade e ajuda (sem "Comunidades" e sem Administração) | UC19, UC20 | <img src="evidencias/prototipo/10-menu.png" width="180" alt="Menu do estudante"> |
 | Aparência: modo, cor de destaque e texto | UC19 | <img src="evidencias/prototipo/11-aparencia.png" width="180" alt="Aparência: modo, cor de destaque e texto"> |
 | Privacidade e LGPD: visibilidade e consentimentos | UC20 | <img src="evidencias/prototipo/12-privacidade-lgpd.png" width="180" alt="Privacidade e LGPD: visibilidade e consentimentos"> |
-| Painel de moderação com denúncias pendentes | UC14 | <img src="evidencias/prototipo/13-moderacao.png" width="180" alt="Painel de moderação com denúncias pendentes"> |
+| Admin › Painel de moderação com denúncias pendentes (Gestor NEI) | UC14 | <img src="evidencias/prototipo/13-moderacao.png" width="180" alt="Painel de moderação com denúncias pendentes"> |
 | Programa Buddy | UC07 | <img src="evidencias/prototipo/14-buddy.png" width="180" alt="Programa Buddy"> |
 | Meu perfil com dados de intercâmbio | UC02, UC21 | <img src="evidencias/prototipo/15-perfil.png" width="180" alt="Meu perfil com dados de intercâmbio"> |
 | Novo relato de intercâmbio (Sprint 3) | UC10 | <img src="evidencias/prototipo/17-novo-relato.png" width="180" alt="Novo relato"> |
 | Relato publicado como não verificado, RN07 (Sprint 3) | UC10 | <img src="evidencias/prototipo/18-relato-nao-verificado.png" width="180" alt="Relato não verificado"> |
 | Aparência com painel de contraste e aviso, RNF04 (Sprint 3) | UC19 | <img src="evidencias/prototipo/19-contraste-aviso.png" width="180" alt="Aviso de contraste"> |
+| Adicionar pessoa: busca e pedido de conexão, RF22 (pós-avaliação) | UC17 | <img src="evidencias/prototipo/20-adicionar-pessoa.png" width="180" alt="Adicionar pessoa"> |
+| Novo grupo: nome, cor e participantes entre as conexões, RF07/RF17 (pós-avaliação) | UC09, UC16 | <img src="evidencias/prototipo/21-novo-grupo.png" width="180" alt="Novo grupo"> |
+| Grupo criado (pós-avaliação) | UC09, UC16 | <img src="evidencias/prototipo/22-grupo-criado.png" width="180" alt="Grupo criado"> |
+| Estudante tentando abrir a Administração: acesso restrito, RF11 (pós-avaliação) | UC14 | <img src="evidencias/prototipo/23-admin-acesso-restrito.png" width="180" alt="Acesso restrito"> |
+| Menu do Gestor NEI com a seção Administração (pós-avaliação) | UC12, UC14 | <img src="evidencias/prototipo/24-menu-gestor.png" width="180" alt="Menu do gestor"> |
+| Painel do NEI: contadores e atalhos (pós-avaliação) | UC12, UC14 | <img src="evidencias/prototipo/25-admin-painel.png" width="180" alt="Painel do NEI"> |
+| Publicar comunicado oficial, RF05/RF23 (pós-avaliação) | UC12, UC23 | <img src="evidencias/prototipo/26-admin-comunicado.png" width="180" alt="Publicar comunicado"> |
+| Comunicado publicado no topo da aba Unifor com selo oficial (pós-avaliação) | UC06, UC12 | <img src="evidencias/prototipo/27-comunicado-publicado.png" width="180" alt="Comunicado publicado"> |
+| Verificar relatos, RN07 (pós-avaliação) | UC10 | <img src="evidencias/prototipo/28-admin-verificar-relatos.png" width="180" alt="Verificar relatos"> |
