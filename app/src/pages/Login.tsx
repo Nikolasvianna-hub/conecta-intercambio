@@ -24,6 +24,20 @@ export default function Login() {
       return setError(t('loginErrorDomain'))
     }
     setConsent('analytics', false) // registra o aceite inicial com analytics desligado (privacidade por padrão)
+    // Colaborador da Unifor (@unifor.br, sem "edu") entra com perfil de Gestor NEI: libera a área de Administração (RF11)
+    if (!exchange && /@unifor\.br$/i.test(email.trim())) {
+      return set('me', {
+        name: 'Gestor NEI',
+        displayName: 'Gestor NEI',
+        matricula: 'NEI-0001',
+        email: email.trim(),
+        course: 'Núcleo de Internacionalização',
+        status: 'staff',
+        destination: '',
+        bio: 'Assessoria de Relações Internacionais da Unifor.',
+        languages: [{ lang: 'Português', level: 'native' }, { lang: 'Inglês', level: 'advanced' }],
+      })
+    }
     set('me', {
       name: exchange ? 'Visiting Student' : 'Nikolas Vianna de Carvalho',
       displayName: exchange ? 'Visiting Student' : 'Nikolas Vianna',
@@ -90,6 +104,9 @@ export default function Login() {
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn block" type="submit">{t('loginButton')}</button>
           <p className="small" style={{ textAlign: 'center', color: 'var(--accent)' }}>{t('loginForgot')}</p>
+          <button type="button" className="btn ghost block" style={{ marginTop: 4 }} onClick={() => { setExchange(false); setEmail('gestor.nei@unifor.br'); setError('') }}>
+            🛡️ {t('loginAsStaff')}
+          </button>
           <p className="muted small" style={{ textAlign: 'center', marginBottom: 0 }}>{t('loginDemo')}</p>
         </form>
       </div>

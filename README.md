@@ -189,3 +189,9 @@ Modela a topologia física conceitual de hardware, nós de execução e protocol
 - ✅ [#29](https://github.com/Nikolasvianna-hub/conecta-intercambio/issues/29) Contraste automático e aviso na cor de destaque (I-11).
 - ✅ [#31](https://github.com/Nikolasvianna-hub/conecta-intercambio/issues/31) Pitch final (slides em PDF e roteiro).
 - ⏳ [#27](https://github.com/Nikolasvianna-hub/conecta-intercambio/issues/27) Validar RN11–RN14 com o NEI e contato com a TV Unifor (ainda não realizada).
+
+### Ajustes pós-avaliação do pitch
+- **Requisitos × protótipo:** mapa de cada RF para a tela, rota e arquivo onde foi implementado, em [`docs/requisitos-x-prototipo.md`](docs/requisitos-x-prototipo.md).
+- **Administração:** nova área **Menu › Administração › Painel do NEI**, só para o perfil Gestor NEI (botão "Entrar como Gestor NEI" no login). Reúne publicar comunicado oficial, moderação e verificação de relatos.
+- **Grupos:** botão **Novo grupo** em Conversas, com nome, cor e participantes entre as conexões.
+- **Comunidade:** o item "Comunidades" saiu do Menu. As comunidades (RF07) são os grupos de Conversas.

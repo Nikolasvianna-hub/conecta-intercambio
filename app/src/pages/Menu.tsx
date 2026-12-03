@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  Bell, CalendarDays, ChevronRight, CircleHelp, Download, Gavel, Globe, HandHeart, History, Info, LogOut, MapPin, Palette, ShieldCheck, Trash2, Users,
+  Bell, CalendarDays, ChevronRight, CircleHelp, Download, Gavel, Globe, HandHeart, History, Info, LogOut, MapPin, Palette, ShieldCheck, Trash2,
 } from 'lucide-react'
 import { UNIFOR_BLUE, useApp, type Audience, type Mode } from '../state/AppContext'
 import { BrandBar, Sheet, ToggleRow, TopBar } from '../components/ui'
@@ -22,7 +22,7 @@ function Item({ icon, label, hint, to, onClick }: { icon: ReactNode; label: stri
 
 // Menu no padrão "lista" do Unifor Mobile, com preferências, LGPD e recursos da comunidade
 export default function Menu() {
-  const { t, lang, mode, set, reset } = useApp()
+  const { t, lang, mode, me, set, reset } = useApp()
   const [about, setAbout] = useState(false)
   const modeLabel: Record<Mode, StringKey> = { dark: 'appearanceDark', light: 'appearanceLight', system: 'appearanceSystem' }
   return (
@@ -40,10 +40,16 @@ export default function Menu() {
         <div className="list">
           <Item icon={<HandHeart />} label={t('menuBuddy')} to="/menu/buddy" />
           <Item icon={<CalendarDays />} label={t('menuEvents')} to="/menu/eventos" />
-          <Item icon={<Users />} label={t('menuCommunities')} to="/conversas" />
           <Item icon={<MapPin />} label={t('menuCampusMap')} to="/explorar" />
-          <Item icon={<Gavel />} label={t('menuModeration')} to="/menu/moderacao" />
         </div>
+        {me?.status === 'staff' && (
+          <>
+            <h2 className="section-title">{t('menuAdmin')}</h2>
+            <div className="list">
+              <Item icon={<Gavel />} label={t('menuAdminPanel')} hint={t('menuAdminHint')} to="/admin" />
+            </div>
+          </>
+        )}
         <h2 className="section-title">{t('menuSupport')}</h2>
         <div className="list">
           <Item icon={<CircleHelp />} label={t('menuFaq')} to="/menu/faq" />
@@ -336,60 +342,6 @@ export function Events() {
           </article>
         ))}
       </main>
-    </>
-  )
-}
-
-// RF11 — painel de moderação com justificativa obrigatória e log de auditoria (RNF09)
-export function Moderation() {
-  const { t, reports, set, auditLog, toast } = useApp()
-  const [selected, setSelected] = useState<string | null>(null)
-  const [why, setWhy] = useState('')
-  const decide = (action: 'keep' | 'remove') => {
-    const r = reports.find((x) => x.id === selected)!
-    set('auditLog', (log) => [{ at: new Date().toISOString(), action, target: r.target, justification: why }, ...log])
-    set('reports', (all) => all.filter((x) => x.id !== selected))
-    setSelected(null)
-    setWhy('')
-    toast(t('modDone'))
-  }
-  return (
-    <>
-      <TopBar title={t('menuModeration')} />
-      <main className="screen">
-        <p className="card small muted" style={{ marginTop: 16 }}>🛡️ {t('modDemoRole')}</p>
-        <h2 className="section-title">{t('modQueue')} ({reports.length})</h2>
-        {reports.length === 0 && <p className="card">{t('modEmpty')}</p>}
-        {reports.map((r) => (
-          <button key={r.id} className="card" style={{ display: 'block', width: 'calc(100% - 32px)', textAlign: 'left', border: 0 }} onClick={() => setSelected(r.id)}>
-            <b>{r.target}</b>
-            <div className="small muted">{t('modReason')}: {t(r.reason)} · {r.by} · {r.time}</div>
-          </button>
-        ))}
-        {auditLog.length > 0 && (
-          <>
-            <h2 className="section-title">Log de auditoria</h2>
-            {auditLog.map((a, i) => (
-              <div key={i} className="card small">
-                <span className={a.action === 'remove' ? 'pill' : 'pill ok'}>{a.action === 'remove' ? t('modRemove') : t('modKeep')}</span>
-                <div style={{ marginTop: 6 }}>{a.target}</div>
-                <div className="muted">“{a.justification}” · {new Date(a.at).toLocaleString()}</div>
-              </div>
-            ))}
-          </>
-        )}
-      </main>
-      <Sheet open={!!selected} onClose={() => setSelected(null)} title={t('modQueue')}>
-        <p>{reports.find((x) => x.id === selected)?.target}</p>
-        <div className="field">
-          <label htmlFor="why">{t('modJustify')}</label>
-          <textarea id="why" className="input" value={why} onChange={(e) => setWhy(e.target.value)} />
-        </div>
-        <div className="row">
-          <button className="btn ghost grow" disabled={!why.trim()} onClick={() => decide('keep')}>{t('modKeep')}</button>
-          <button className="btn danger grow" disabled={!why.trim()} onClick={() => decide('remove')}>{t('modRemove')}</button>
-        </div>
-      </Sheet>
     </>
   )
 }

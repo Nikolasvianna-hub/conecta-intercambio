@@ -3,9 +3,10 @@ import { Clapperboard, Menu as MenuIcon, MessageCircle, Search, User } from 'luc
 import { AppProvider, useApp } from './state/AppContext'
 import Login from './pages/Login'
 import Explore, { NewReport, NewTopic, TopicDetail } from './pages/Explore'
-import Chats, { ChatRoom, PersonProfile } from './pages/Chats'
+import Chats, { AddPerson, ChatRoom, NewGroup, PersonProfile } from './pages/Chats'
 import Unifor, { NewsDetail } from './pages/Unifor'
-import Menu, { Appearance, Buddy, Events, Faq, Language, Moderation, NotificationSettings, Notifications, Privacy } from './pages/Menu'
+import Menu, { Appearance, Buddy, Events, Faq, Language, NotificationSettings, Notifications, Privacy } from './pages/Menu'
+import AdminHome, { AdminOnly, Moderation, PublishNews, VerifyReports } from './pages/Admin'
 import Profile, { EditProfile } from './pages/Profile'
 
 function TabBar() {
@@ -40,6 +41,8 @@ function Shell() {
         <Route path="/explorar/relato/novo" element={<NewReport />} />
         <Route path="/explorar/topico/:id" element={<TopicDetail />} />
         <Route path="/conversas" element={<Chats />} />
+        <Route path="/conversas/adicionar" element={<AddPerson />} />
+        <Route path="/conversas/novo-grupo" element={<NewGroup />} />
         <Route path="/conversas/:id" element={<ChatRoom />} />
         <Route path="/pessoas/:id" element={<PersonProfile />} />
         <Route path="/unifor" element={<Unifor />} />
@@ -51,8 +54,13 @@ function Shell() {
         <Route path="/menu/notificacoes" element={<NotificationSettings />} />
         <Route path="/menu/buddy" element={<Buddy />} />
         <Route path="/menu/eventos" element={<Events />} />
-        <Route path="/menu/moderacao" element={<Moderation />} />
+        <Route path="/menu/moderacao" element={<Navigate to="/admin/moderacao" replace />} />
         <Route path="/menu/faq" element={<Faq />} />
+        {/* Administração do NEI (RF05, RF11, RF23) — restrita ao perfil Gestor NEI */}
+        <Route path="/admin" element={<AdminOnly><AdminHome /></AdminOnly>} />
+        <Route path="/admin/comunicado" element={<AdminOnly><PublishNews /></AdminOnly>} />
+        <Route path="/admin/moderacao" element={<AdminOnly><Moderation /></AdminOnly>} />
+        <Route path="/admin/relatos" element={<AdminOnly><VerifyReports /></AdminOnly>} />
         <Route path="/notificacoes" element={<Notifications />} />
         <Route path="/perfil" element={<Profile />} />
         <Route path="/perfil/editar" element={<EditProfile />} />

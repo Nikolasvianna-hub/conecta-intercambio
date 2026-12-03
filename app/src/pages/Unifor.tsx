@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { BadgeCheck, Heart, MessageSquare, Plus, Share2, Volume2, VolumeX } from 'lucide-react'
 import { useApp } from '../state/AppContext'
 import { BrandBar, PersonAvatar, ReportButton, Sheet, TopBar } from '../components/ui'
-import { findPerson, news, reels, type NewsKind } from '../data/mock'
+import { findPerson, reels, type NewsKind } from '../data/mock'
 import type { StringKey } from '../i18n/strings'
 
 type Filter = 'all' | 'course' | NewsKind
@@ -24,7 +24,7 @@ export default function Unifor() {
 }
 
 function NewsFeed({ onReels }: { onReels: () => void }) {
-  const { t, me, privacy, liked, set } = useApp()
+  const { t, me, privacy, liked, set, news } = useApp()
   const [filter, setFilter] = useState<Filter>('all')
   const [compose, setCompose] = useState(false)
   const nav = useNavigate()
@@ -97,7 +97,8 @@ function NewsFeed({ onReels }: { onReels: () => void }) {
           )
         })}
       </main>
-      <button className="fab" onClick={() => setCompose(true)} aria-label={t('uniforNewPost')}><Plus size={26} /></button>
+      {/* Gestor NEI publica comunicado oficial direto (RF23); estudante vai para a fila de moderação (RN06) */}
+      <button className="fab" onClick={() => (me?.status === 'staff' ? nav('/admin/comunicado') : setCompose(true))} aria-label={t('uniforNewPost')}><Plus size={26} /></button>
       <ComposeSheet open={compose} onClose={() => setCompose(false)} />
     </>
   )
@@ -161,7 +162,7 @@ function ReelsView({ onNews }: { onNews: () => void }) {
 
 export function NewsDetail() {
   const { id } = useParams()
-  const { t } = useApp()
+  const { t, news } = useApp()
   const n = news.find((x) => x.id === id)
   if (!n) return <TopBar title="404" />
   return (

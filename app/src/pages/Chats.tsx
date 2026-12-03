@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { BadgeCheck, Ban, CheckCheck, Lock, MessageCircle, Search, Send, UserCheck, UserPlus } from 'lucide-react'
+import { BadgeCheck, Ban, CheckCheck, Lock, MessageCircle, Search, Send, UserCheck, UserPlus, Users } from 'lucide-react'
 import { useApp } from '../state/AppContext'
 import { Avatar, BrandBar, PersonAvatar, ReportButton, statusKey, TopBar } from '../components/ui'
 import { findPerson, people, type Conversation } from '../data/mock'
@@ -77,6 +77,14 @@ export default function Chats() {
             <button className={tab === 'groups' ? 'active' : ''} onClick={() => setTab('groups')}>{t('chatsGroups')}</button>
             <button className={tab === 'requests' ? 'active' : ''} onClick={() => setTab('requests')}>{t('chatsRequests')}{requests ? ` (${requests})` : ''}</button>
           </div>
+          <div className="row" style={{ marginTop: 10, gap: 8, flexWrap: 'wrap', alignItems: 'stretch' }}>
+            <button className="btn ghost" style={{ flex: '1 1 140px', whiteSpace: 'nowrap', paddingInline: 10 }} onClick={() => nav('/conversas/adicionar')}>
+              <UserPlus size={18} /> {t('chatsAddPerson')}
+            </button>
+            <button className="btn ghost" style={{ flex: '1 1 140px', whiteSpace: 'nowrap', paddingInline: 10 }} onClick={() => nav('/conversas/novo-grupo')}>
+              <Users size={18} /> {t('chatsNewGroup')}
+            </button>
+          </div>
         </div>
 
         {shown.length === 0 && <p className="muted" style={{ margin: '0 16px' }}>{t('empty')}</p>}
@@ -133,8 +141,9 @@ export function ChatRoom() {
     if (!text.trim() || isBlocked) return
     push('me', text.trim())
     setText('')
-    // simulação de resposta para a demonstração do protótipo
-    const responder = person?.id ?? 'amara'
+    // simulação de resposta para a demonstração do protótipo (em grupo, responde um dos participantes)
+    const members = conv.group?.memberIds
+    const responder = person?.id ?? (members?.length ? members[Math.floor(Math.random() * members.length)] : 'amara')
     setTyping(true)
     window.setTimeout(() => {
       setTyping(false)
@@ -158,7 +167,7 @@ export function ChatRoom() {
           <Avatar name={info.name} color={info.color} size={40} online={info.online} />
           <div className="grow">
             <b className="ellipsis" style={{ display: 'block' }}>{info.name}</b>
-            <span className="small muted">{typing ? t('chatsTyping') : conv.group ? `${conv.group.members} membros` : info.online ? t('online') : person?.course}</span>
+            <span className="small muted">{typing ? t('chatsTyping') : conv.group ? `${conv.group.members} ${t('groupMembersCount')}` : info.online ? t('online') : person?.course}</span>
           </div>
         </Link>
         <ReportButton target={`Conversa com ${info.name}`} compact />
@@ -167,7 +176,9 @@ export function ChatRoom() {
 
       <div className="messages">
         <div className="system-note"><Lock size={12} /> {t('chatsE2E')}</div>
-        {conv.messages.map((m) => (
+        {conv.messages.map((m) => m.from === 'system' ? (
+          <div key={m.id} className="system-note">{m.text}</div>
+        ) : (
           <div key={m.id} className={`msg ${m.from === 'me' ? 'me' : ''}`}>
             {conv.group && m.from !== 'me' && <b className="small" style={{ color: findPerson(m.from)?.color }}>{findPerson(m.from)?.name}<br /></b>}
             {m.text}
@@ -194,6 +205,116 @@ export function ChatRoom() {
           <button className="send" onClick={send} aria-label={t('send')}><Send size={20} /></button>
         </div>
       )}
+    </>
+  )
+}
+
+// RF22 / RF03 — adicionar pessoa: buscar estudantes e enviar pedido de conexão
+export function AddPerson() {
+  const { t, connections, set, toast, blocked } = useApp()
+  const nav = useNavigate()
+  const [q, setQ] = useState('')
+  const s = q.trim().toLowerCase()
+  const list = people
+    .filter((p) => !blocked.includes(p.id))
+    .filter((p) => !s || `${p.name} ${p.course} ${p.country}`.toLowerCase().includes(s))
+  const connect = (id: string, name: string) => {
+    if (connections[id]) return
+    set('connections', (c) => ({ ...c, [id]: 'pending' }))
+    toast(`${name}: ${t('personPending')} ✓`)
+  }
+  return (
+    <>
+      <TopBar title={t('chatsAddPerson')} />
+      <main className="screen">
+        <p className="small muted" style={{ margin: '12px 16px' }}>{t('addPersonHint')}</p>
+        <div className="search">
+          <Search size={20} className="muted" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('addPersonSearch')} aria-label={t('addPersonSearch')} autoFocus />
+        </div>
+        {list.length === 0 && <p className="muted" style={{ margin: '0 16px' }}>{t('chatsNoResult')}</p>}
+        {list.map((p) => {
+          const state = connections[p.id]
+          return (
+            <div key={p.id} className="chat-row">
+              <button className="row grow" style={{ background: 'none', border: 0, color: 'inherit', textAlign: 'left', padding: 0, cursor: 'pointer', minWidth: 0 }} onClick={() => nav(`/pessoas/${p.id}`)}>
+                <PersonAvatar p={p} size={48} />
+                <div className="grow" style={{ minWidth: 0 }}>
+                  <b>{p.name}</b> {p.flag}
+                  <div className="small muted ellipsis">{t(statusKey[p.status])} · {p.course}</div>
+                </div>
+              </button>
+              <button className={`btn ${state ? 'ghost' : ''}`} style={{ padding: '6px 12px', flexShrink: 0 }} disabled={!!state} onClick={() => connect(p.id, p.name)}
+                aria-label={`${t('personConnect')}: ${p.name}`}>
+                {state === 'connected' ? <UserCheck size={18} /> : state === 'pending' ? t('personPending') : <UserPlus size={18} />}
+              </button>
+            </div>
+          )
+        })}
+      </main>
+    </>
+  )
+}
+
+const groupColors = ['#2f9e6e', '#4c6ef5', '#e0567a', '#f08c2e', '#8a5cf6', '#13a8c2']
+
+// RF17 / RF07 — criar grupo (comunidade) com as próprias conexões (RN11: só conexões entram)
+export function NewGroup() {
+  const { t, connections, set, toast, blocked } = useApp()
+  const nav = useNavigate()
+  const [name, setName] = useState('')
+  const [color, setColor] = useState(groupColors[0])
+  const [picked, setPicked] = useState<string[]>([])
+  const candidates = people.filter((p) => connections[p.id] === 'connected' && !blocked.includes(p.id))
+  const ok = !!name.trim() && picked.length > 0
+
+  const toggle = (id: string) => setPicked((all) => (all.includes(id) ? all.filter((x) => x !== id) : [...all, id]))
+  const create = () => {
+    if (!ok) return
+    const id = `g-${crypto.randomUUID()}`
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    set('conversations', (all) => [{
+      id, group: { name: name.trim(), color, members: picked.length + 1, memberIds: picked },
+      messages: [{ id: crypto.randomUUID(), from: 'system', text: `${t('groupCreated')} “${name.trim()}”`, time }],
+    }, ...all])
+    toast(`${t('groupCreated')} ✓`)
+    nav(`/conversas/${id}`, { replace: true })
+  }
+
+  return (
+    <>
+      <TopBar title={t('chatsNewGroup')} />
+      <main className="screen pad">
+        <div className="row" style={{ gap: 12, marginBottom: 12 }}>
+          <Avatar name={name || '?'} color={color} size={56} />
+          <div className="field grow" style={{ margin: 0 }}>
+            <label htmlFor="g-name">{t('groupName')}</label>
+            <input id="g-name" className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={50} placeholder="Ex.: Intercâmbio Chile 🇨🇱" />
+          </div>
+        </div>
+        <div className="field">
+          <span className="small" style={{ fontWeight: 600 }}>{t('groupColor')}</span>
+          <div className="row" style={{ gap: 8 }} role="radiogroup" aria-label={t('groupColor')}>
+            {groupColors.map((c) => (
+              <button key={c} type="button" role="radio" aria-checked={color === c} aria-label={c} onClick={() => setColor(c)}
+                style={{ width: 32, height: 32, borderRadius: '50%', background: c, border: color === c ? '3px solid var(--text)' : '3px solid transparent', cursor: 'pointer' }} />
+            ))}
+          </div>
+        </div>
+        <h2 className="section-title" style={{ margin: '8px 0' }}>{t('groupMembers')} ({picked.length})</h2>
+        {candidates.length === 0 && <p className="muted">{t('groupNoConnections')}</p>}
+        {candidates.map((p) => (
+          <label key={p.id} className="chat-row" style={{ cursor: 'pointer' }}>
+            <PersonAvatar p={p} size={44} />
+            <div className="grow">
+              <b>{p.name}</b> {p.flag}
+              <div className="small muted ellipsis">{t(statusKey[p.status])} · {p.course}</div>
+            </div>
+            <input type="checkbox" checked={picked.includes(p.id)} onChange={() => toggle(p.id)} aria-label={p.name} />
+          </label>
+        ))}
+        <button className="btn block" style={{ marginTop: 12 }} disabled={!ok} onClick={create}>{t('groupCreate')}</button>
+      </main>
     </>
   )
 }
